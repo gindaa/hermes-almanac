@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Surface palette: warm alabaster in light, rich felt-charcoal in dark */
+  --color-bg: light-dark(#f6f4ef, #101412);
+  --color-surface: light-dark(#ffffff, #181e1b);
+  --color-surface-elevated: light-dark(#fcfbf8, #202824);
+  --color-surface-subtle: light-dark(#eeeae1, #26302b);
+  --color-border: light-dark(#dcd6ca, #2f3b35);
+  --color-border-strong: light-dark(#bfb7a6, #43544b);
+
+  /* Text */
+  --color-text: light-dark(#181c1a, #f1f4f2);
+  --color-text-muted: light-dark(#565f5a, #a3b1aa);
+  --color-text-inverse: light-dark(#ffffff, #0e1411);
+
+  /* Brand & Semantic */
+  --color-primary: light-dark(#0f6b4a, #34d399);
+  --color-primary-hover: light-dark(#0b5339, #4adeac);
+  --color-primary-soft: light-dark(#e4f4ed, #123729);
+  --color-primary-contrast: light-dark(#ffffff, #082319);
+
+  --color-success: light-dark(#157347, #4ade80);
+  --color-success-soft: light-dark(#e6f5ec, #123322);
+
+  --color-warning: light-dark(#a15c07, #fbbf24);
+  --color-warning-soft: light-dark(#fef3db, #38280b);
+
+  --color-danger: light-dark(#c0262d, #f87171);
+  --color-danger-hover: light-dark(#9e1c22, #fca5a5);
+  --color-danger-soft: light-dark(#fdeaea, #3b1719);
+  --color-danger-contrast: light-dark(#ffffff, #250809);
+
+  /* 4px / 8px Spacing Grid */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-sm: light-dark(
+    0 1px 2px rgba(24, 28, 26, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.35)
+  );
+  --shadow-md: light-dark(
+    0 6px 20px rgba(24, 28, 26, 0.08),
+    0 10px 26px rgba(0, 0, 0, 0.45)
+  );
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-score: clamp(2rem, 5vw, 2.75rem);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --touch-min: 2.75rem; /* 44px */
+  --container-max: 56rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+  }
+}
